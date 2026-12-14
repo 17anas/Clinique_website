@@ -1,0 +1,125 @@
+const REGIONS = [
+  "Casablanca-Settat",
+  "Béni Mellal-Khénifra",
+  "Marrakech-Safi",
+  "Nord, Fès et Meknès, Kénitra",
+  "Sud et Sahara",
+];
+
+/*
+  Une clinique = { id, name, region, text, featured }
+  - id       : nom de son image dans IMAGES.clinics (en bas du fichier)
+  - region   : un nom de REGIONS, ou null (affiché « Groupe AKDITAL »)
+  - featured : true pour l'afficher dans « À la une »
+*/
+const CLINICS = [
+  { id: "jerrada-oasis", name: "Clinique Jerrada Oasis", region: null,
+    text: "Établissement pluridisciplinaire aux standards hospitaliers internationaux." },
+  { id: "casa-ain-borja", name: "Clinique Casablanca Ain Borja", region: "Casablanca-Settat",
+    text: "Plateau d’hospitalisation et de chirurgie, service de réanimation adulte et néonatale." },
+  { id: "oncologie-casa", name: "Centre International d’Oncologie de Casablanca", region: "Casablanca-Settat",
+    text: "Établissement spécialisé dans la prise en charge des patients atteints de cancer." },
+  { id: "hopital-prive-casa", name: "Hôpital Privé de Casablanca", region: "Casablanca-Settat",
+    text: "Structure médicale pluridisciplinaire de pointe pour les besoins médicaux et chirurgicaux." },
+  { id: "casa-longchamps", name: "Clinique Casablanca Longchamps", region: "Casablanca-Settat",
+    text: "Soins pour les patients atteints de maladies cardio-vasculaires et neurologiques." },
+  { id: "agadir", name: "Hôpital International Agadir", region: "Sud et Sahara", featured: true,
+    text: "La plus grande structure privée du Maroc, sur un complexe hospitalier de 14 700 m²." },
+  { id: "atfal", name: "Clinique Atfal", region: null,
+    text: "Première structure hospitalière privée du groupe, dans un environnement adapté à l’enfant." },
+  { id: "el-jadida", name: "Hôpital Privé d’El Jadida", region: "Casablanca-Settat",
+    text: "Un grand complexe hospitalier du Maroc, avec des équipements de pointe." },
+  { id: "safi-specialites", name: "Clinique de spécialités de Safi", region: "Marrakech-Safi",
+    text: "Établissement de santé privé du Groupe AKDITAL, situé au cœur de la ville de Safi." },
+  { id: "panorama", name: "Clinique Panorama Sidi Maarouf", region: "Casablanca-Settat",
+    text: "Soins de spécialités et plateau technique complet, adulte et néonatal." },
+  { id: "tanger", name: "Hôpital Privé de Tanger", region: "Nord, Fès et Meknès, Kénitra",
+    text: "Complexe hospitalier moderne offrant des soins de qualité à toute la région." },
+  { id: "bouskoura", name: "Clinique du Bien-Être Bouskoura", region: "Casablanca-Settat",
+    text: "Structure médicale pluridisciplinaire aux normes hospitalières internationales." },
+  { id: "safi-hopital", name: "Hôpital Privé de Safi", region: "Marrakech-Safi",
+    text: "Structure médicale pluridisciplinaire d’une capacité de 220 lits." },
+  { id: "mohammedia", name: "Clinique Internationale de Mohammedia", region: "Casablanca-Settat",
+    text: "Structure médicale pluridisciplinaire d’une capacité de plus de 100 lits." },
+  { id: "fes", name: "Hôpital International de Fès", region: "Nord, Fès et Meknès, Kénitra",
+    text: "Structure médicale pluridisciplinaire d’une capacité de plus de 230 lits." },
+  { id: "beni-mellal", name: "Hôpital Privé de Béni Mellal", region: "Béni Mellal-Khénifra",
+    text: "Établissement multidisciplinaire de pointe pour la région." },
+  { id: "khouribga", name: "Clinique Internationale de Khouribga", region: "Béni Mellal-Khénifra", featured: true,
+    text: "Établissement multidisciplinaire de pointe offrant des soins médicaux et chirurgicaux." },
+  { id: "ibn-nafis", name: "Hôpital International Ibn Nafis", region: null,
+    text: "Établissement de santé moderne dans une ville en plein essor." },
+  { id: "mogador", name: "Clinique Internationale de Mogador", region: "Marrakech-Safi",
+    text: "Établissement de santé moderne à Essaouira, avec 188 lits d’hospitalisation." },
+  { id: "tetouan", name: "Hôpital Privé de Tétouan", region: "Nord, Fès et Meknès, Kénitra", featured: true,
+    text: "Établissement multidisciplinaire moderne du nord du Royaume." },
+  { id: "errachidia", name: "Clinique Internationale d’Errachidia", region: "Sud et Sahara",
+    text: "Établissement médical de pointe, avec des services spécialisés et des équipements modernes." },
+  { id: "taroudant", name: "Clinique Internationale de Taroudant", region: "Sud et Sahara",
+    text: "Établissement de santé moderne situé dans la ville de Taroudant, offrant 153 lits d’hospitalisation." },
+  { id: "dakhla", name: "Clinique Internationale de Dakhla", region: "Sud et Sahara", featured: true,
+    text: "Établissement de santé moderne à Dakhla, offrant 113 lits d’hospitalisation et des services médicaux et chirurgicaux de haute qualité." },
+  { id: "benguerir", name: "Centre International d’Oncologie de Benguérir", region: "Marrakech-Safi", featured: true,
+    text: "Établissement spécialisé dans la prise en charge des cancers. Il offre un parcours de soins optimisé et un encadrement médical d’excellence en oncologie." },
+  { id: "meknes", name: "Hôpital Privé de Meknès", region: "Nord, Fès et Meknès, Kénitra", featured: true,
+    text: "Établissement de santé moderne offrant 194 lits d’hospitalisation et un plateau technique complet." },
+  { id: "kenitra", name: "Hôpital International de Kénitra", region: "Nord, Fès et Meknès, Kénitra", featured: true,
+    text: "Établissement de santé moderne, doté d’un emplacement stratégique et d’une équipe médicale qualifiée." },
+  { id: "guelmim", name: "Hôpital Privé de Guelmim", region: "Sud et Sahara",
+    text: "Établissement de santé offrant une prise en charge globale dans un environnement attentif et moderne." },
+  { id: "laayoune", name: "Polyclinique Internationale de Laayoune", region: "Sud et Sahara", featured: true,
+    text: "Établissement de santé moderne offrant une prise en charge globale et attentionnée." },
+];
+
+/* Diapositives du carrousel : image = clé de IMAGES (ou id d'une clinique) */
+const SLIDES = [
+  { title: "Des soins et des liens, partout au Maroc.",
+    text: "Le leader du secteur privé de la santé : plus de 20 % de la capacité litière privée du Royaume.",
+    image: "hero", alt: "Médecin souriant en blouse blanche, stéthoscope autour du cou",
+    link: "#etablissements", button: "Trouver une clinique" },
+  { title: "Hôpital International Agadir",
+    text: "La plus grande structure privée du Maroc, sur un complexe hospitalier de 14 700 m².",
+    image: "agadir", alt: "Façade de l’Hôpital International Agadir",
+    link: "#etablissements", button: "Voir les établissements" },
+  { title: "Clinique Internationale de Khouribga",
+    text: "Établissement multidisciplinaire de pointe, au cœur de la région de Béni Mellal-Khénifra.",
+    image: "khouribga", alt: "Façade de la Clinique Internationale de Khouribga",
+    link: "#contact", button: "Contacter la clinique" },
+  { title: "Hôpital International de Kénitra",
+    text: "Un établissement moderne doté d’un emplacement stratégique et d’une équipe médicale qualifiée.",
+    image: "kenitra", alt: "Vue aérienne de la façade de l’Hôpital International de Kénitra, aux motifs orangés",
+    link: "#etablissements", button: "Voir les établissements" },
+  { title: "Une équipe de plus de 10 200 collaborateurs",
+    text: "Excellence clinique, prise en charge globale et formation continue du personnel soignant.",
+    image: "team", alt: "Équipe de médecins et d’infirmiers souriants du Groupe AKDITAL, en blouse blanche et en tenue bleue",
+    link: "#objectifs", button: "Nos objectifs" },
+  { title: "Un plateau technique de pointe",
+    text: "Imagerie médicale, scanner et équipements modernes au service d’un diagnostic rapide et fiable.",
+    image: "scanner", alt: "Salle de scanner Siemens avec un plafond lumineux en forme de ciel bleu",
+    link: "#etablissements", button: "Voir les établissements" },
+  { title: "Des urgences prêtes à intervenir",
+    text: "Équipes et équipements mobilisés à toute heure, 24h/24 et 7j/7, pour une prise en charge rapide.",
+    image: "urgences", alt: "Salle de soins avec lits d’hôpital, moniteurs et fresque murale de paysage",
+    link: "#contact", button: "Urgences 24h/24" },
+];
+
+const SLIDE_DURATION = 6500; // millisecondes entre deux diapositives
+
+
+
+/* Chemins des images fixes */
+const IMG = {
+  "logo": "images/logo.png",
+  "prev": "images/prev.svg",
+  "next": "images/next.svg",
+  "railPrev": "images/railPrev.svg",
+  "railNext": "images/railNext.svg",
+  "poster": "images/poster.jpg",
+  "play": "images/play.png",
+  "youtube": "images/youtube.svg",
+  "contact": "images/contact.jpg",
+  "urgences": "images/urgences.jpg",
+  "scanner": "images/scanner.jpg",
+  "team": "images/team.jpg",
+  "hero": "images/hero.jpg"
+};
